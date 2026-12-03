@@ -1036,6 +1036,41 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
     font-weight: 700;
     text-decoration: underline;
 }
+
+/* Android app download */
+.srg-apk-block {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--srg-line);
+    text-align: center;
+}
+.srg-apk-block span {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--srg-ink-soft);
+}
+.srg-apk-btn {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 18px;
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    color: var(--srg-green);
+    background: rgba(36, 65, 58, 0.08);
+    border: 1.5px solid var(--srg-green);
+    border-radius: var(--srg-radius);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+.srg-apk-btn:hover,
+.srg-apk-btn:focus-visible {
+    background: rgba(36, 65, 58, 0.16);
+    transform: translateY(-1px);
+}
 </style>
 
 </head>
@@ -1046,6 +1081,7 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
 <button type="button" class="srg-menu-toggle" id="srgMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="srgMenu"><span></span><span></span><span></span></button>
 <ul class="srg-menu" id="srgMenu">
 <li><a href="result-checker.html" class="srg-menu-public">🔎 Check result</a></li>
+<li class="srg-apk-link"><a href="https://github.com/reportgen1/eduApp-apk/releases/latest/download/school-manager-apk.apk" class="srg-menu-public" rel="noopener">📱 Download Android app</a></li>
 <li class="srg-group-home"><a href="#authSection" class="srg-menu-cta">Sign in / Sign up</a></li>
 <li class="srg-group-app srg-menu-label">Your workspace</li>
 <li class="srg-group-app"><a href="dashboard.html">📊 Dashboard</a></li>
@@ -1073,6 +1109,7 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
 <div class="srg-auth-buttons"><button id="signUpButton">Create Account</button><button id="signInButton">Sign in</button></div>
 <button type="button" class="forgot-button" id="forgotPasswordButton" onclick="forgotPassword()">Forgot Password?</button>
 <p id="authStatus"></p>
+<div class="srg-apk-block srg-apk-link"><span>Prefer using it on your phone?</span><a href="https://github.com/reportgen1/eduApp-apk/releases/latest/download/school-manager-apk.apk" class="srg-apk-btn" rel="noopener">📱 Download Android app</a></div>
 </div></section>
 
 <div id="resetPasswordSection" class="card" style="display:none; max-width:480px; margin:20px auto; padding:20px;">
@@ -1676,5 +1713,17 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
 <script src="script.js?v=1"></script>
 <script src="overrides.js?v=1"></script>
 <script src="extras.js?v=1"></script>
+<script>
+/* No need to offer the APK download inside the Android app itself */
+(function () {
+    try {
+        if (window.Capacitor && typeof Capacitor.isNativePlatform === "function" && Capacitor.isNativePlatform()) {
+            var s = document.createElement("style");
+            s.textContent = ".srg-apk-link{display:none !important}";
+            document.head.appendChild(s);
+        }
+    } catch (e) {}
+})();
+</script>
 </body>
 </html>
