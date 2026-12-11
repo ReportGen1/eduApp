@@ -2058,6 +2058,25 @@ function initializeElements() {
             "subscriptionStatus"
         );
 
+    /* If the page has no subscription screen, create one so an
+       expired user always sees the "contact support" message. */
+    if (!subscriptionPlans) {
+        subscriptionPlans = document.createElement("section");
+        subscriptionPlans.id = "subscriptionPlans";
+        subscriptionPlans.className = "card subscription-section";
+        subscriptionPlans.style.cssText =
+            "display:none; max-width:560px; margin:90px auto 24px; padding:24px; line-height:1.6;";
+        subscriptionPlans.innerHTML = "<h2>Subscription</h2>";
+        document.body.insertBefore(subscriptionPlans, document.body.firstChild);
+    }
+
+    if (!subscriptionStatus) {
+        subscriptionStatus = document.createElement("div");
+        subscriptionStatus.id = "subscriptionStatus";
+        subscriptionStatus.className = "subscription-status";
+        subscriptionPlans.appendChild(subscriptionStatus);
+    }
+
     emailInput =
         document.getElementById(
             "email"
@@ -2373,6 +2392,13 @@ function showLogin() {
    ========================================================= */
 
 function showSubscription() {
+
+    /* Access is granted manually by support, so hide the plan cards. */
+    if (elementExists(subscriptionPlans)) {
+        subscriptionPlans
+            .querySelectorAll(".plans-container, .subscription-intro")
+            .forEach(function (el) { el.style.display = "none"; });
+    }
 
     if (
         elementExists(
