@@ -11,7 +11,30 @@
     window.renderStaffManagement = function () {};
     window.initializeWhatsNewBadge = function () {};
     window.attachPaystackButtons = function () {};
-    window.initializeCollapsibleSections = function () {};   /* every section is open on its own page */
+
+    /* Most sections stay open on their own page, but these four get a
+       collapse arrow and are locked by the section password (once the owner
+       has set one with the lock button on School Information).
+       The helpers below come from script.js. */
+    window.initializeCollapsibleSections = function () {
+        function byId(id) { return document.getElementById(id); }
+        function protect(id, options) {
+            try {
+                if (typeof srgCollapsibleCard !== "function") {
+                    console.error("srgCollapsibleCard is missing from script.js");
+                    return;
+                }
+                srgCollapsibleCard(byId(id), options);
+            } catch (error) {
+                console.error("Collapsible section error (" + id + "):", error);
+            }
+        }
+
+        protect("subjectManager", SRG_PROTECTED);                  /* School Subjects */
+        protect("srg-step-0", SRG_PROTECTED);                      /* Manage Classes */
+        protect("promotionSection", SRG_PROTECTED);                /* Promotion */
+        protect("schoolInformationSection", SRG_PROTECTED_WITH_LOCK); /* School Information + lock button */
+    };
 
     window.showApp = function () {
         if (authSection) authSection.style.display = "none";
