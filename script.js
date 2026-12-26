@@ -8144,6 +8144,14 @@ function initializeAttendanceContextSelectors() {
     anchor.insertAdjacentElement("beforebegin", row);
     syncAttendanceContextSelectors();
 
+    /* Show the parent PIN tools inside Student Attendance. */
+    const pinPanel = document.getElementById("attendancePinSection");
+    const attendance = document.getElementById("attendanceSection");
+    if (pinPanel && attendance) {
+        pinPanel.classList.remove("card");
+        attendance.appendChild(pinPanel);
+    }
+
 }
 
 function onClassContextChanged() {
