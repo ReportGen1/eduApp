@@ -1223,6 +1223,7 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
 <button type="button" class="srg-menu-toggle" id="srgMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="srgMenu"><span></span><span></span><span></span></button>
 <ul class="srg-menu" id="srgMenu">
 <li><a href="result-checker.html" class="srg-menu-public">🔎 Check result</a></li>
+<li><a href="attendance-checker.html" class="srg-menu-public">🗓️ Check attendance</a></li>
 <li class="srg-apk-link"><a href="https://github.com/reportgen1/freeweb-public/releases/latest/download/school-manager-apk.apk" class="srg-menu-public" rel="noopener">📱 Download Android app</a></li>
 <li class="srg-group-home"><a href="#authSection" class="srg-menu-cta">Sign in / Sign up</a></li>
 <li class="srg-group-app srg-menu-label">Your workspace</li>
@@ -1785,6 +1786,18 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
                  PUBLISH RESULTS ONLINE
             ================================= -->
 
+            <section class="card" id="attendancePinSection">
+                <h2>🔑 Parent attendance PINs</h2>
+                <p>Create a PIN for each student whose attendance has been uploaded. Give each parent only their child's PIN.</p>
+                <div class="selection-area">
+                    <label for="attendancePinClass">Class:</label>
+                    <select id="attendancePinClass"><option value="">-- Select class --</option></select>
+                    <button type="button" id="attendancePinButton">Create PINs</button>
+                </div>
+                <p id="attendancePinStatus" aria-live="polite"></p>
+                <p><a href="attendance-checker.html" target="_blank">🗓️ Open the parent attendance checker</a></p>
+            </section>
+
             <section
                 class="card"
                 id="publishResultsSection"
@@ -1912,7 +1925,7 @@ body.srg-staff-mode:not(.srg-role-subject):not(.srg-subject-entry) #srg-step-1b 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 <script src="overrides.js?v=1"></script>
 <script src="extras.js?v=1"></script>
 <script>
