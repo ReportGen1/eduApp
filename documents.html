@@ -40,9 +40,7 @@ label input{width:auto;margin-right:8px}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby6lsSWpp7N-6mEFfwpKMeZv9pE-ieOco5hGarIDOW11BrawV8gTxuF0OnHaSghhU6lmA/exec';
-const SITE = 'schoolmanager';
-const db = supabase.createClient('https://nzeddvcmabfodmvmgsyg.supabase.co', 'sb_publishable_Iaro_sV4r31wPbLycRB4Eg_OCDBy2u3');
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby6lsSWpp7N-6mEFfwpKMeZv9pE-ieOco5hGarIDOW11BrawV8gTxuF0OnHaSghhU6lmA/execpublishable_Iaro_sV4r31wPbLycRB4Eg_OCDBy2u3';
 const $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; $('msg').scrollIntoView({ block: 'nearest' }); };
 const el = (tag, text, parent) => { const n = document.createElement(tag); n.textContent = text; parent.appendChild(n); return n; };
@@ -52,17 +50,11 @@ async function start() {
   const { data: { session } } = await db.auth.getSession();
   if (!session) return say('Log in on the home page first, then open this page again.');
   const uid = session.user.id;
-  const { data: rows, error } = await db.from('school_staff').select('owner_user_id,status,is_doc_admin')
-    .eq('staff_user_id', uid).eq('website_id', SITE);
-  if (error) return say(error.message);
-  const me = rows.find(r => r.status === 'approved');
-  if (rows.length && !me) return say('Your staff account has not been approved yet.');
-  owner = me ? me.owner_user_id : uid;
-  manager = !me || me.is_doc_admin;
-  if (manager) el('option', 'School document', $('kind'));
+  owner = uid;
+  manager = true;
+  el('option', 'School document', $('kind'));
   $('app').hidden = false;
   say('');
-  if (!me) loadStaff();
   load();
 }
 
